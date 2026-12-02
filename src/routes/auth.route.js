@@ -4,10 +4,10 @@ import {
   handleUserRegister,
   handleUserLogin,
   handleCookieLogin,
-  handleEmailVerification,
+
   changePassword,
   forgotPassword
-} from "../controllers/auth.js";
+} from "../controllers/auth.controller.js";
 import { User } from "../models/User.js";
 import { loggedInUserOnly } from "../middlewares/loggedInUserOnly.js";
 import useAsync from "../../utils/useAsync.js";
@@ -40,7 +40,7 @@ authRouter.post(
   ],
   handleUserRegister
 )
-  .get("/verify/:token", useAsync(handleEmailVerification));
+  // .get("/verify/:token", useAsync(handleEmailVerification));
 authRouter.get("/user", loggedInUserOnly, useAsync(handleCookieLogin))
   .put("/change-password", loggedInUserOnly, changePassword)
   .post("/forgot-password", useAsync(forgotPassword));

@@ -2,7 +2,7 @@ import AppError from "../../utils/AppError.js";
 import { Complain } from "../models/Complain.js";
 import mongoose from "mongoose";
 import { Department } from "../models/Department.js";
-
+//suspicious code (most probably the name is not meaningful)
 const handleGetComplaints = async (req, res) => {
   let model = req.body;
   model.userId = req.user.userId;
@@ -62,15 +62,15 @@ export const handleGetComplaintCount = async (req, res) => {
 
 export const handleFetchAllComplaints = async (req, res) => {
   let allComplains;
-  if (req.user.role === "Super Admin") {
+  if (req.user.role === "Super Admin" || req.user.role ==="Admin") {
     // console.log(req.user.role);
     allComplains = await Complain.find();
 
-  }else if(req.user.role ==="Admin"){
-    allComplains = await Complain.find({deptId:req.user.deptId});
+  }else if(req.user.role ==="Staff"){
+    allComplains = await Complain.find({deptId:req.user.deptId}).populate("deptId", "name");
+    
   } else {
-
-    allComplains = await Complain.find({ userId: new mongoose.Types.ObjectId(req.user.userId) });
+    allComplains = await Complain.find({ userId: new mongoose.Types.ObjectId(req.user.userId)}).populate("deptId","name");
   }
   // console.log(req.user.userId);
 
@@ -80,7 +80,7 @@ export const handleFetchAllComplaints = async (req, res) => {
 export const handleFetchComplaint = async (req, res) => {
   let complaintId = req.params.complaintId;
   let userId = req.user.userId;
-  // console.log(req.user);
+
   let complaint = await Complain.findById(new mongoose.Types.ObjectId(complaintId)).populate("userId", "firstname lastname email").populate("deptId", "name")
 
 

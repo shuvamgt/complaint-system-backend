@@ -1,5 +1,4 @@
-import { User } from "../models/User.js";
-import { Complain } from "../models/Complain.js";
+
 import { Department } from "../models/Department.js";
 import AppError from "../../utils/AppError.js";
 import { validationResult } from "express-validator";
@@ -36,3 +35,17 @@ export const addDepartment = async (req, res) => {
     data: department
   });
 };
+
+
+export const deleteDepartment = async (req, res) => {
+  const departmentId = req.params.id;
+  const department = await Department.findById(departmentId);
+  if (!department) {
+    throw new AppError("Department not found", 404);
+  }
+  await department.remove();
+  res.json({
+    msg: "Department deleted successfully",
+    success: true
+  });
+}

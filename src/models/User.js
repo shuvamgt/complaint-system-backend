@@ -13,14 +13,13 @@ let userSchema = new Schema({
     type: Boolean,
     default: false
   },
-  verificationToken: String,
   password: {
     type: String,
     required: true,
   },
   role: {
     type: String,
-    enum: ["Super Admin", "Student", "Admin"],
+    enum: ["Super Admin", "Student", "Admin", "Staff"],
     required: true,
     default: "Student"
   },

@@ -73,6 +73,26 @@ const deleteUser = async (req, res) => {
   res.json({ msg: "User deleted successfully" });
 }
 
+const assignDepartment = async (req, res) => {
+  const { userId } = req.params;
+  const { deptId } = req.body;
+
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
+
+  const department = await Department.findById(deptId);
+  if (!department) {
+    throw new AppError("Department not found", 404);
+  }
+
+  user.deptId = department._id;
+  await user.save();
+
+  res.json({ msg: "Department assigned successfully", data: { _id: user._id, deptId: user.deptId } });
+}
+
 const getStats = async (req, res) => {
 
   let totalStudents = await User.countDocuments({ role: "Student" });
@@ -91,4 +111,4 @@ const getStats = async (req, res) => {
     fulfilledComplaints
   });
 }
-export { getAllUsers, getAllUnverifiedUsers, updateComplaintStatus, createAdmin, deleteUser, getStats };
+export { getAllUsers, getAllUnverifiedUsers, updateComplaintStatus, createAdmin, deleteUser, assignDepartment, getStats };

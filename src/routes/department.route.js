@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { body } from "express-validator";
-import { addDepartment, fetchDepartments } from "../controllers/department.js";
+import { addDepartment, fetchDepartments,deleteDepartment } from "../controllers/department.controller.js";
 import { loggedInUserOnly } from "../middlewares/loggedInUserOnly.js";
 import useAsync from "../../utils/useAsync.js";
 import authorize from "../middlewares/authorize.js";
@@ -13,5 +13,5 @@ departmentRouter.get("/fetch", loggedInUserOnly, authorize(["Admin", "Super Admi
 
   ],
     useAsync(addDepartment)
-  )
+  ).delete("/delete/:id", loggedInUserOnly, authorize(["Super Admin"]), useAsync(deleteDepartment));
 export { departmentRouter };

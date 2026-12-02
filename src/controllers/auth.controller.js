@@ -21,33 +21,34 @@ export const handleUserRegister = async (req, res) => {
   }
   let hashedPassword = await hash(password, 12);
   //creating a new user
-  let emailToken = generateToken({ email: email }, "1h");
-  let verificationLink = `http://localhost:5173/verify-email/${emailToken}`;
+  // let emailToken = generateToken({ email: email }, "1h");
+  // let verificationLink = `http://localhost:5173/verify-email/${emailToken}`;
 
   const newUser = new User({
     firstname: firstName,
     lastname: lastName,
     email: email,
     password: hashedPassword,
-    verificationToken: emailToken
+    // verificationToken: emailToken
   });
 //verificaiton token stored in the database aswell as sent in email.
 
   await newUser.save();
-  let isMailSent = await senderEmail(email, "Email Verification", verificationEmailTemplate(firstName + " " + lastName, verificationLink),);
+  // let isMailSent = await senderEmail(email, "Email Verification", verificationEmailTemplate(firstName + " " + lastName, verificationLink),);
  
-  if (!isMailSent) {
-    throw new AppError("Failed to send verification email. Please try again later.", 500);
-  }
+  // if (!isMailSent) {
+  //   throw new AppError("Failed to send verification email. Please try again later.", 500);
+  // }
 
-  return res.json({ msg: "User Registered Successfully. Please verify your email." });
+  return res.json({ msg: "User Registered Successfully. Please ask Department personal to  verify your account." });
 };
 
 //login controller
 export const handleUserLogin = async (req, res) => {
   let errors = validationResult(req);
   if (!errors.isEmpty()) {
-    throw new AppError(errors.array(), 401);
+    
+    throw new AppError(errors.array()[0].msg, 401);
   }
   let { email, password } = req.body;
   let user = await User.findOne({ email: email });
@@ -91,21 +92,21 @@ export const handleCookieLogin = (req, res) => {
 
   return res.json({ data: req.user });
 };
+//feature remove for now until required 
+// export const handleEmailVerification = async (req, res) => {
+//   const { token } = req.params;
+//   let user = await User.findOne({ verificationToken: token });
 
-export const handleEmailVerification = async (req, res) => {
-  const { token } = req.params;
-  let user = await User.findOne({ verificationToken: token });
+//   if (!user) {
+//     throw new AppError("Invalid or expired verification token", 400);
+//   }
 
-  if (!user) {
-    throw new AppError("Invalid or expired verification token", 400);
-  }
+//   user.isVerified = true;
+//   user.verificationToken = undefined;
+//   await user.save();
 
-  user.isVerified = true;
-  user.verificationToken = undefined;
-  await user.save();
-
-  return res.json({ msg: "Email verified successfully. You can now log in." });
-}
+//   return res.json({ msg: "Email verified successfully. You can now log in." });
+// }
 export const changePassword = async (req, res) => {
 
   const userId = req.user.userId;

@@ -4,7 +4,7 @@ import handleGetComplaints, {
   handleGetComplaintCount,
   handleFetchComplaint,
   handleDeleteComplaint
-} from "../controllers/complain.js";
+} from "../controllers/complain.controller.js";
 import { loggedInUserOnly } from "../middlewares/loggedInUserOnly.js";
 import useAsync from "../../utils/useAsync.js";
 import authorize from "../middlewares/authorize.js";
